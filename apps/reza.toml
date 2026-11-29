@@ -1,0 +1,19 @@
+
+[github]
+repo = "RegramDev/Regram-ios"
+
+[app]
+name = "Reza"
+bundle_identifier = "app.swiftgram.ios"
+developer_name = "RegramDev"
+description = "增强版 Telegram 客户端，支持消息过滤、AI 翻译、语音识别、隐私控制及界面自定义。"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+asset_pattern = '^(?:Reza|Regram)-.*\.ipa$'
+max_versions = 5
+version_source = "ipa"
+
+[news]
+enabled = true
