@@ -1,0 +1,17 @@
+[github]
+repo = "LiveContainer/LiveContainer"
+
+[app]
+name = "LiveContainer"
+bundle_identifier = "com.kdt.livecontainer"
+developer_name = "LiveContainer"
+description = "在 iOS 上运行多个应用"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+asset_pattern = '^com\.kdt\.livecontainer_[0-9.]+\.ipa$'
+max_versions = 5
+
+[news]
+enabled = true
