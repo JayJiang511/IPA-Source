@@ -1,0 +1,19 @@
+
+[github]
+repo = "gideonsenku/Relay"
+
+[app]
+name = "Relay"
+bundle_identifier = "net.sodion.relay-app"
+developer_name = "gideonsenku"
+description = "原生 BoxJS 管理工具，支持 Loon、Surge、Shadowrocket 和 Quantumult X。"
+icon_url = "https://raw.githubusercontent.com/gideonsenku/Relay/main/icon.png"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+asset_pattern = '^Relay-.*\.ipa$'
+max_versions = 5
+
+[news]
+enabled = true
