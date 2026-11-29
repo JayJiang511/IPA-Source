@@ -1,0 +1,16 @@
+[github]
+repo = "estrogencat/EeveeIPA"
+
+[app]
+name = "EeveeSpotifyReincarnated"
+bundle_identifier = "com.spotify.client"
+developer_name = "estrogencat"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = true
+asset_pattern = "\\.ipa$"
+max_versions = 5
+
+[news]
+enabled = true
