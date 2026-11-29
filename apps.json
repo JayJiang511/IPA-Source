@@ -5,6 +5,50 @@
   "tintColor": "#007AFF",
   "apps": [
     {
+      "name": "EeveeSpotifyReincarnated",
+      "bundleIdentifier": "com.spotify.client",
+      "developerName": "estrogencat",
+      "subtitle": "",
+      "localizedDescription": "",
+      "versions": [
+        {
+          "version": "7.5.0-2026-11-28-07-06-39",
+          "date": "2026-11-28T07:11:41Z",
+          "localizedDescription": "# this might not be the latest changelog for the tweak version!\n\n* this only grabs from releases/latest as there is no changelog in actions. to check if it is newer than the release, go to commits in the original repo @ [GitHub](https://github.com/jaydenjcpy/EeveeSpotifyReincarnated) :P\n---\n### original changelog:",
+          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/7.5.0-2026-11-28-07-06-39/EeveeSpotify-9.2.2-ESR-7.5.0-patched.ipa",
+          "size": 133378691
+        },
+        {
+          "version": "7.5.0-2026-11-28-07-06-39",
+          "date": "2026-11-28T07:11:41Z",
+          "localizedDescription": "# this might not be the latest changelog for the tweak version!\n\n* this only grabs from releases/latest as there is no changelog in actions. to check if it is newer than the release, go to commits in the original repo @ [GitHub](https://github.com/jaydenjcpy/EeveeSpotifyReincarnated) :P\n---\n### original changelog:",
+          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/7.5.0-2026-11-28-07-06-39/EeveeSpotify-9.2.2-ESR-7.5.0.ipa",
+          "size": 133395127
+        },
+        {
+          "version": "7.5.0-2026-11-25-14-40-20",
+          "date": "2026-11-25T14:45:19Z",
+          "localizedDescription": "# this might not be the latest changelog for the tweak version!\n\n* this only grabs from releases/latest as there is no changelog in actions. to check if it is newer than the release, go to commits in the original repo @ [GitHub](https://github.com/jaydenjcpy/EeveeSpotifyReincarnated) :P\n---\n### original changelog:",
+          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/7.5.0-2026-11-25-14-40-20/EeveeSpotify-9.2.2-ESR-7.5.0-patched.ipa",
+          "size": 133100214
+        },
+        {
+          "version": "7.5.0-2026-11-25-14-40-20",
+          "date": "2026-11-25T14:45:19Z",
+          "localizedDescription": "# this might not be the latest changelog for the tweak version!\n\n* this only grabs from releases/latest as there is no changelog in actions. to check if it is newer than the release, go to commits in the original repo @ [GitHub](https://github.com/jaydenjcpy/EeveeSpotifyReincarnated) :P\n---\n### original changelog:",
+          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/7.5.0-2026-11-25-14-40-20/EeveeSpotify-9.2.2-ESR-7.5.0.ipa",
+          "size": 133116650
+        },
+        {
+          "version": "7.5.0-2026-11-25-14-20-26",
+          "date": "2026-11-25T14:22:40Z",
+          "localizedDescription": "# this might not be the latest changelog for the tweak version!\n\n* this only grabs from releases/latest as there is no changelog in actions. to check if it is newer than the release, go to commits in the original repo @ [GitHub](https://github.com/jaydenjcpy/EeveeSpotifyReincarnated) :P\n---\n### original changelog:",
+          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/7.5.0-2026-11-25-14-20-26/EeveeSpotify-9.2.2-ESR-7.5.0-patched.ipa",
+          "size": 138163321
+        }
+      ]
+    },
+    {
       "name": "LiveContainer",
       "bundleIdentifier": "com.kdt.livecontainer",
       "developerName": "LiveContainer",
@@ -50,6 +94,33 @@
     }
   ],
   "news": [
+    {
+      "appID": "com.spotify.client",
+      "title": "EeveeSpotifyReincarnated 7.5.0-2026-11-28-07-06-39 - 28 Nov 2026",
+      "identifier": "EeveeSpotifyReincarnated-release-7.5.0-2026-11-28-07-06-39",
+      "caption": "EeveeSpotifyReincarnated 7.5.0-2026-11-28-07-06-39 is available.",
+      "date": "2026-11-28T07:11:41Z",
+      "notify": true,
+      "url": "https://github.com/estrogencat/EeveeIPA/releases/tag/7.5.0-2026-11-28-07-06-39"
+    },
+    {
+      "appID": "com.spotify.client",
+      "title": "EeveeSpotifyReincarnated 7.5.0-2026-11-25-14-40-20 - 25 Nov 2026",
+      "identifier": "EeveeSpotifyReincarnated-release-7.5.0-2026-11-25-14-40-20",
+      "caption": "EeveeSpotifyReincarnated 7.5.0-2026-11-25-14-40-20 is available.",
+      "date": "2026-11-25T14:45:19Z",
+      "notify": true,
+      "url": "https://github.com/estrogencat/EeveeIPA/releases/tag/7.5.0-2026-11-25-14-40-20"
+    },
+    {
+      "appID": "com.spotify.client",
+      "title": "EeveeSpotifyReincarnated 7.5.0-2026-11-25-14-20-26 - 25 Nov 2026",
+      "identifier": "EeveeSpotifyReincarnated-release-7.5.0-2026-11-25-14-20-26",
+      "caption": "EeveeSpotifyReincarnated 7.5.0-2026-11-25-14-20-26 is available.",
+      "date": "2026-11-25T14:22:40Z",
+      "notify": true,
+      "url": "https://github.com/estrogencat/EeveeIPA/releases/tag/7.5.0-2026-11-25-14-20-26"
+    },
     {
       "appID": "com.kdt.livecontainer",
       "title": "LiveContainer 3.3.1 - 16 Mar 2025",
