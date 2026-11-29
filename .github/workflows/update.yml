@@ -1,0 +1,63 @@
+
+name: Update IPA Source
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apps/**'
+      - '.github/workflows/update.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipa-source
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install AltGen
+        run: pip install altgen
+
+      - name: Generate Sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/ipa-sources
+          for config in apps/*.toml; do
+            name=$(basename "$config" .toml)
+            altgen -c "$config" -o "/tmp/ipa-sources/$name.json"
+          done
+
+          altgen merge \
+            --name "Jay's IPA Source" \
+            --tint-color "#007AFF" \
+            /tmp/ipa-sources/*.json \
+            -o apps.json
+
+      - name: Commit Changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+
+          if git diff --cached --quiet; then
+            echo "No updates available"
+          else
+            git commit -m "Update IPA source"
+            git push
+          fi
