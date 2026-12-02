@@ -117,6 +117,20 @@
       "localizedDescription": "增强版 Telegram 客户端，支持消息过滤、AI 翻译、语音识别、隐私控制及界面自定义。",
       "versions": [
         {
+          "version": "13.5",
+          "date": "2026-12-02T11:56:04Z",
+          "localizedDescription": "## 更新内容\n\n### 过滤器闪烁彻底治理\n- **修复聊天页底部过滤循环闪烁**：在最新消息边缘保持 `.upperBound` 锚点并渐进扩大 `rgHistoryWindowBoost` 窗口，消除因部分消息被隐藏而反复来回重载 Postbox 的“乒乓跳闪”。\n- **按作用域隔离过滤通知与同步重绘**：拆分设置变更与按 `RGAdFilterSession.Scope` 隔离的广告推理通知；进入主线程前先在后台队列同步预热缓存；纯过滤刷新使用 `allUpdated: false`、禁用全屏弹簧重排与文字淡入，并在原地文本/作者/日期更新时同步绘制。\n- **修复对话列表浏览量刷新闪白与分页错位**：将广告缓存与预览失效判断从 `stableVersion` 改为内容签名，避免频道阅读数/表态变动清空预览或取消推理；新增 `lastVisibleMessages` 过渡缓存与有界 `clearedAlbums` 缓存；保留 `ChatListV2` 原始分页索引。\n\n### 重点问题修复\n- **大会员图标、本地伪装大会员与本地礼物**：\n  - 关闭会导致模板 Emoji 变为纯白方块的 `compressedEmojiCache`；修复清除或切换 Emoji 状态时旧图标残留闪现。\n  - 修复 `localPremium` 与本地礼物在 `ChatListV2`、资料页 v2 与设置页 v2 的同步及佩戴藏品状态点击打开异常。\n  - 开启本地礼物模式时彻底拦截真实 TON 钱包支付分支，杜绝误扣款。\n- **转发、无引用复读与系统分享**：\n  - 修复开启“隐藏全部对话”后转发不可用，以及 `PeerSelectionController` 索引为 `0` 时的数组越界崩溃。\n  - 修复云端图片无引用复读卡顿与失败，并支持受保护视频/语音/文件在无引用复读时直接重传；私聊同步接入防复制保护。\n  - 修复强制系统分享（`forceSystemSharing`）在取消或导出为空时引发的全屏触控死锁。\n- **防撤回与 13.5 LeanSyncCore 同步**：\n  - 修复防撤回与 Postbox 历史空洞补全死循环，不再将已保留的撤回消息反复加入重开空洞集合。\n  - 13.5 LeanSyncCore 频道校验接入防撤回保留与编辑历史合并，同时不再误留定时/快捷回复消息或拦截未入库 ID 清理。\n- **灵动岛与稳定性**：\n  - 修正 iPhone 18 Pro / 18 Pro Max 灵动岛尺寸与角标偏移，解决主页下拉头像进入灵动岛区域异常放大。\n  - 修复 `SettingsScreen` 中 `ComponentHostView._update` 重入闪退，跳过未配置后端的无效轮询请求以消除日志刷屏与卡顿。\n\n### 13.5 新版界面与全模块适配\n- **ChatListV2 & 底栏**：补齐隐藏底栏后的顶部设置按钮与长按切号入口；接入隐藏动态/顶部动态/禁止左滑拍动态、隐藏顶部搜索栏、分组图标/显示模式/隐藏未读数/紧凑样式/启动默认分组/记住上次分组、左滑手势模式、非大会员分组滑越界保护、隐藏私聊活动、分组内显示归档、分割线与群备注实时刷新，以及隐藏底栏编辑工具栏 inset 与通话 Tab 同步。\n- **Profile v2 & Settings v2**：修复广播频道弱网/未缓存时卡死打不开；本地藏品接入 v2 头像轨道；更多菜单补回“共同群组消息”与“添加到分组”；放宽管理员查看频道成员；修复负 Star Rating 红色徽标、群备注、创建时间排版及 Settings v2 FAQ/Tips 导航与隐藏底栏标题留白。\n- **翻译、语音转文字与富文本**：统一单条消息/输入框/News/关键词筛选的翻译后端路由；修复富文本完整翻译、双击富文本翻译与异常退出骨架屏；支持富文本剧透自动展开；适配 13.5 `tinyasr` 语音转文字，保护私密聊天与自定义 STT 切换。\n- **网络策略、置顶、截图、更新器与备份**：开启自定义网络策略（系统 DNS / 自定义 DoH / IPv4-IPv6 偏好 / 禁用备用地址发现）时从 13.5 Rust 引擎自动回退至 `MtProtoKit` 并支持热切换重连；修复置顶重排回弹与溢出置顶丢失；恢复单条发出消息截图壁纸背景；补齐 Widget 与无气泡模式已撤回标记、私密视频隐藏额外设置按钮、转发徽章间距与每日定时媒体任务 `DeferredCloudId` 跟踪；为更新器本地回环服务增加 1 秒排空延迟；补齐 35 项设置备份恢复默认值。\n\n## 从旧版升级\n\n- **b34667 / b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34668.ipa` 沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34668.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.1 已完成 `//Telegram:Reza` 的 `arm64 Release` 构建（`-warnings-as-errors`）。ReSieve 桥接／聊天列表／延迟／重启 4 套回归检查、抗撤回 3 路径检查、384 组语音转文字路由检查、设置运行时与 UI/缓存回归检查、本地外观投影与富文本检查均全部通过。\n- 主应用、6 个扩展及资源已通过重新解包校验（`codesign --verify --deep --strict`，`Signature=adhoc`，0 个描述文件，13 份匹配 dSYM，Bundle ID 与 App Group 和 `b34667` 一致）。\n- 源码提交：`f8788d7461fd6a96288a8f184e43afb02a381a0d`（PR #38）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34668.ipa` | 133413889 | `790f22bfbb440939d4ee4f8dace54549636281574b5b6d52ec6824b54b3ddd55` |",
+          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34668/Reza-13.5-b34668.ipa",
+          "size": 133413889
+        },
+        {
+          "version": "13.5",
+          "date": "2026-12-02T07:01:03Z",
+          "localizedDescription": "## 更新内容\n\n### 上游同步与新版体验\n- **同步上游 Telegram 13.5**：接入 13.5 上游功能、新组件与安全改进（含 `WidgetRuntimeFramework`、新版资料页、新版设置页与内置钱包等更新）。\n- **默认启用新版资料页与新版设置页**：全面适配新版个人／群组／频道资料页（Profile v2）与新版设置页（Settings v2），保留并整合 Reza 专属功能区、资料页控制项与快捷入口。\n- **默认开启多项 13.5 流畅体验**：默认启用发送消息弹性动画、系统麦克风模式适配与压缩 Emoji 缓存（仍可在调试设置中手动开关）。\n\n### ReSieve 1.4.0 与广告过滤\n- **ReSieve 升级至 1.4.0**：优化过滤并发、缓存管理与已读状态收尾，减少跨会话与相册场景的异常。\n- **扩展广告过滤覆盖面**：同步支持新版聊天列表（ChatList v2）、动态信息流（Feed）及 Bot 场景赞助广告过滤，保留 13.5 新增的 `isSpam` 会话标记。\n- **修复聊天列表部分过滤消息闪烁**：\n  - 快速规则与语义模型确认相同裁剪结果时（含多分组切换），复用原有 `stableVersion` 并不再触发多余全局刷新；\n  - 首帧渲染前增加纯内存缓存与快速规则预处理（4ms 上限、不阻塞主线程、不跑模型、不读盘，完整保留原有温控与低电量节流策略）；\n  - 统一接入加载态防空白与跨更新去重，并在已渲染行原地文本更新时同步绘制，消除拉伸或白闪。\n\n### 外观、底栏与钱包修复\n- **新增 13 套猫咪桌面图标**：全部提供明暗双版本（累计 28 套明暗应用图标），并修复图标选择器显示问题。\n- **简化底栏布局设置**：精简为「联系人／通话」标签隐藏开关，以及「自动宽度」和 50%–100% 手动宽度调节。\n- **统一顶栏视觉**：移除新版聊天列表右上角「新消息」按钮的蓝色实心底色，与其他毛玻璃胶囊按钮保持一致。\n- **修复「我的钱包」入口与按钮不可点**：修复新版设置页点击「我的钱包」无响应，以及重签／侧载环境下 Keychain 访问组受限导致钱包无法激活、「充值」「发送」按钮无法点击的问题。\n\n### 性能与全模块修复\n- **120Hz ProMotion 性能优化**：消除聊天列表与核心路径的多处主线程卡顿，滑动更跟手。\n- **聊天列表与分组**：修复开启隐藏「全部聊天」后仍可左右滑动切出的问题，并修复草稿、置顶同步、文件夹菜单与搜索等细节问题。\n- **防撤回与媒体选择**：开启全局防撤回后支持在单个会话单独关闭；修复相册选图器初始化 HD 开关时未兼容「发送大图」设置的问题。\n- **设置深链与其他修复**：修复长按设置页复制出的跳转链接异常；集中修复隐私、DoH／代理、通知扩展、应用内更新、字体排版、聊天工具栏、盘古之白、快捷翻译、语音转录、贴纸与链接规则等多项已知问题。\n\n## 从旧版升级\n\n- **b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34667.ipa` 沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34667.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.1 已完成 `//Telegram:Reza` 的 `arm64 Release` 构建。ReSieve 84 项单元测试、桥接／聊天列表／延迟／重启回归检查、92 项 UI 与缓存回归检查及项目功能检查全部通过。\n- 主应用、6 个扩展及 28 套明暗图标资源通过重新解包校验（`codesign --verify --deep --strict`，`Signature=adhoc`，0 个描述文件，13 份匹配 dSYM，Bundle ID 与 App Group 和 `b34666` 一致）。\n- 源码提交：`880f9de39f5a0add7ea9e96396f425a1bf80972e`（PR #37）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34667.ipa` | 133355158 | `cb2b3e3becccc7bb21dd4f8f5164e563abd695afc55a9070b4c8330aa3d4351a` |",
+          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34667/Reza-13.5-b34667.ipa",
+          "size": 133355158
+        },
+        {
           "version": "13.2",
           "date": "2026-11-22T09:07:16Z",
           "localizedDescription": "## 更新内容\n\n- Regram 更名为 Reza。已有设置、过滤规则和旧版设置链接可继续使用。\n- 橘猫成为默认图标。在「设置 → 外观」可以选择三花猫、暹罗猫、黑白猫，以及原有的 11 款图标。升级会沿用已选的备用图标。新的截图标记是一只从边缘探头的橘猫，适配浅色和深色主题。\n- 从频道或群聊资料页打开「ReSieve 过滤记录」，可以查看本账号在当前会话被过滤的原文、纠正误判或删除记录。暂停该会话的过滤后，仍可查看已有记录。\n\n## 从旧版升级\n\nb34665 及更早版本的更新器只识别旧包名。首次升级到 Reza，请下载下方的 `Reza-13.2-b34666.ipa`，沿用原安装方式覆盖安装。使用证书签名的用户请沿用原签名身份。\n\n## 构建与验证\n\n- Xcode 27.1 已完成 `//Telegram:Reza` 的 arm64 Release 构建。86 项项目回归检查和 82 项 ReSieve 单元测试通过。\n- iOS 模拟器通过了 13 项过滤记录界面检查和 34 项截图标记与图标预览检查。安装包内已核对 iPhone 和 iPad 的 15 款图标。\n- 主应用和 6 个扩展通过签名校验，12 份 dSYM 与对应二进制文件匹配。安装标识、钥匙串组及共享数据组与 b34665 一致。使用 b34665 写入的测试数据验证了旧图标选择和两个账号各自的会话记录。\n\nIPA 的构建源码为 `6600bde38aa62ad93e777c2f6a954ec21e9acc73`。发布标签在此提交上补充了版本说明及下载链接。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | ---: | --- |\n| `Reza-13.2-b34666.ipa` | 107007723 | `5f715dc18af67c2bf88da4917716459a87dc5072d9e2787544958009b94221c3` |",
@@ -136,25 +150,29 @@
           "localizedDescription": "## 更新内容\n\n- 支持的 iPhone 上，ReSieve 使用 Neural Engine 快速识别明确正常的文本，广告候选继续由 CPU 复核。\n- 减少长消息的重复分词和窗口计算，进入聊天或查看置顶时优先处理当前内容。低电量或严重发热时沿用节流策略。\n\n## 构建与验证\n\n- iPhone 16 Pro 的独立诊断应用对照了同一批 939 条样本。919 条触发模型的消息，单条处理耗时中位数从 59.10 ms 降至 9.98 ms，过滤结果一致。\n- Xcode 27.1 本地 arm64 Release 构建通过，目标为 `//Telegram:Regram`。80 项过滤模块测试和 86 项项目检查通过。\n- 主应用和六个扩展通过严格 ad-hoc 签名、三语与模型资源、12 份匹配 dSYM 校验。七个 Bundle 的安装身份、entitlements 与 URL schemes 和 b34662 一致。\n\n应用构建提交为 `2a1be5a8b1b3d97f23d851ceaf28fcf253f69ff5`。发布标签指向包含发布文档的提交，IPA 沿用已验证的构建产物。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | ---: | --- |\n| `Regram-13.2-b34663.ipa` | 103770565 | `cbe79789a1176eccf539e93edd3298df1ec400b6566265fa24afc9ae19da62e8` |",
           "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.2-b34663/Regram-13.2-b34663.ipa",
           "size": 103770565
-        },
-        {
-          "version": "13.2",
-          "date": "2026-11-16T15:10:19Z",
-          "localizedDescription": "## 更新内容\n\n- 加快 ReSieve 在主页、置顶和聊天内容中的过滤反馈：模型推理与刷新分开，明确规则和已有结果先处理，减少排队等待。\n- 已完成的模型判断可以跨重启复用，消息变化或缓存失效后重新识别；人工纠正仍优先，缓存文件不保存消息正文。\n- 已确认样本增加索引，减少启动时对待确认记录的读取，保留原有记录、纠错和导出格式。\n- 复用相同模型窗口，控制缓存占用，减少重复计算，保留低电量与热状态调度。\n- 修正样本页连续刷新时，旧的异步结果覆盖新记录的问题。\n\n## 构建与验证\n\n- Xcode 27.1，完整 `//Telegram:Regram` arm64 Release 本地构建通过。\n- 78 项过滤模块测试、86 项项目检查，以及过滤桥接、主页预览、排队和重启专项回归通过。\n- 主应用、六个扩展、严格 ad-hoc 签名、三语与模型资源、12 份匹配 dSYM 校验通过。\n- 七个 Bundle 的安装身份、完整 entitlements 和 URL schemes 与 b34661 一致。\n\n应用构建源码：`479c438d7ffabaafdc4877aa5cfc35b41cdd3523`。Release 所在提交仅追加验证与发布文档，安装包沿用该构建产物。\n\n文件：`Regram-13.2-b34662.ipa`  \n大小：`103770926` 字节  \nSHA-256：`2c8d723dda129a33a07bf8838ffb965abb189a14a33760eb0fda23a6ffdc9f03`",
-          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.2-b34662/Regram-13.2-b34662.ipa",
-          "size": 103770926
-        },
-        {
-          "version": "13.2",
-          "date": "2026-11-16T11:25:59Z",
-          "localizedDescription": "## 更新内容\n\n- 新增 ReSieve 本机广告识别，覆盖频道、群聊、置顶消息和主页摘要。消息在本机处理。\n- 混合消息保留正常正文，清理确认的推广片段及对应链接、按钮；整条广告连同附带媒体隐藏，不显示“已过滤广告”提示。\n- 设置增加「过滤记录与纠错」，可查看自动记录、纠正误判，也可从消息长按菜单手动加入漏判样本。入口统一使用 ReSieve 名称。\n- 改善主页过滤后的摘要等待：正常消息确认后逐条更新，取消过期任务，修正加载时的短暂空白与过滤后的未读收尾。\n- 回复预览同步清理已过滤内容；自动显示剧透扩展到回复／引用预览及相关缩略图。\n- 复用跨页面识别结果，限制缓存和后台工作，按低电量与热状态调整处理节奏。\n\nReSieve 1.1.0 模型、推理说明和来源署名已放在 [ReSieve 仓库](https://github.com/RegramDev/ReSieve)。\n\n## 构建与验证\n\n- Xcode 27.1，完整 `//Telegram:Regram` arm64 Release 本地构建通过。\n- 86 项项目检查、过滤桥接及主页预览专项回归通过。\n- 主应用、六个扩展、严格 ad-hoc 签名、三语与模型资源、12 份匹配 dSYM 校验通过。\n- 七个 Bundle 的安装身份、完整 entitlements 和 URL schemes 与 b34652 一致。\n\n应用构建源码：`0d4d12fbce1cd3c63abaef904fdc22b01875eff2`。Release 所在提交仅追加 README 和更新记录，安装包沿用该构建产物。\n\n文件：`Regram-13.2-b34661.ipa`  \n大小：`103739533` 字节  \nSHA-256：`6899009117582100a01b07d3a40e67d9e37af3e8376087433051a123e2ef5efa`",
-          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.2-b34661/Regram-13.2-b34661.ipa",
-          "size": 103739533
         }
       ]
     }
   ],
   "news": [
+    {
+      "appID": "app.swiftgram.ios",
+      "title": "Reza 13.5 - 02 Dec 2026",
+      "identifier": "Reza-release-v13.5-b34668",
+      "caption": "Reza 13.5 is available.",
+      "date": "2026-12-02T11:56:04Z",
+      "notify": true,
+      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34668"
+    },
+    {
+      "appID": "app.swiftgram.ios",
+      "title": "Reza 13.5 - 02 Dec 2026",
+      "identifier": "Reza-release-v13.5-b34667",
+      "caption": "Reza 13.5 is available.",
+      "date": "2026-12-02T07:01:03Z",
+      "notify": true,
+      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34667"
+    },
     {
       "appID": "com.spotify.client",
       "title": "EeveeSpotifyReincarnated 7.5.1-2026-12-01-15-33-27 - 01 Dec 2026",
@@ -217,24 +235,6 @@
       "date": "2026-11-17T01:07:19Z",
       "notify": true,
       "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.2-b34663"
-    },
-    {
-      "appID": "app.swiftgram.ios",
-      "title": "Reza 13.2 - 16 Nov 2026",
-      "identifier": "Reza-release-v13.2-b34662",
-      "caption": "Reza 13.2 is available.",
-      "date": "2026-11-16T15:10:19Z",
-      "notify": true,
-      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.2-b34662"
-    },
-    {
-      "appID": "app.swiftgram.ios",
-      "title": "Reza 13.2 - 16 Nov 2026",
-      "identifier": "Reza-release-v13.2-b34661",
-      "caption": "Reza 13.2 is available.",
-      "date": "2026-11-16T11:25:59Z",
-      "notify": true,
-      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.2-b34661"
     },
     {
       "appID": "com.kdt.livecontainer",
