@@ -12,6 +12,20 @@
       "localizedDescription": "",
       "versions": [
         {
+          "version": "1.0.0-beta.20-LG-2026-12-07-19-35-04",
+          "date": "2026-12-07T19:43:16Z",
+          "localizedDescription": "**Vitrine 1.0.0-beta.20** on **Spotify 9.2.2**\n\n- `EeveeSpotify-9.2.2-ESR-1.0.0-beta.20-LG.ipa`: for SideStore\n- `EeveeSpotify-9.2.2-ESR-1.0.0-beta.20-LG-patched.ipa`: patched for signing with a certificate, so things like widgets and notifications work\n\nThe AltStore source reads these by name: `-LG.ipa` feeds Spotify Liquid Glass and\n`-LG-patched.ipa` feeds Spotify Liquid Glass patched.\n\nBuilt from 446525edefa5fad0ead37b3a7f0353b21f13bedb.\n\nhi vitrine beta 20",
+          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/1.0.0-beta.20-LG-2026-12-07-19-35-04/EeveeSpotify-9.2.2-ESR-1.0.0-beta.20-LG-patched.ipa",
+          "size": 135664793
+        },
+        {
+          "version": "1.0.0-beta.20-LG-2026-12-07-19-35-04",
+          "date": "2026-12-07T19:43:16Z",
+          "localizedDescription": "**Vitrine 1.0.0-beta.20** on **Spotify 9.2.2**\n\n- `EeveeSpotify-9.2.2-ESR-1.0.0-beta.20-LG.ipa`: for SideStore\n- `EeveeSpotify-9.2.2-ESR-1.0.0-beta.20-LG-patched.ipa`: patched for signing with a certificate, so things like widgets and notifications work\n\nThe AltStore source reads these by name: `-LG.ipa` feeds Spotify Liquid Glass and\n`-LG-patched.ipa` feeds Spotify Liquid Glass patched.\n\nBuilt from 446525edefa5fad0ead37b3a7f0353b21f13bedb.\n\nhi vitrine beta 20",
+          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/1.0.0-beta.20-LG-2026-12-07-19-35-04/EeveeSpotify-9.2.2-ESR-1.0.0-beta.20-LG.ipa",
+          "size": 125670144
+        },
+        {
           "version": "7.5.1-2026-12-01-15-33-27",
           "date": "2026-12-01T15:38:41Z",
           "localizedDescription": "# this might not be the latest changelog for the tweak version!\n\n* this only grabs from releases/latest as there is no changelog in actions. to check if it is newer than the release, go to commits in the original repo @ [GitHub](https://github.com/jaydenjcpy/EeveeSpotifyReincarnated) :P\n---\n### original changelog:",
@@ -31,20 +45,6 @@
           "localizedDescription": "# this might not be the latest changelog for the tweak version!\n\n* this only grabs from releases/latest as there is no changelog in actions. to check if it is newer than the release, go to commits in the original repo @ [GitHub](https://github.com/jaydenjcpy/EeveeSpotifyReincarnated) :P\n---\n### original changelog:",
           "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/7.5.0-2026-11-28-07-06-39/EeveeSpotify-9.2.2-ESR-7.5.0-patched.ipa",
           "size": 133378691
-        },
-        {
-          "version": "7.5.0-2026-11-28-07-06-39",
-          "date": "2026-11-28T07:11:41Z",
-          "localizedDescription": "# this might not be the latest changelog for the tweak version!\n\n* this only grabs from releases/latest as there is no changelog in actions. to check if it is newer than the release, go to commits in the original repo @ [GitHub](https://github.com/jaydenjcpy/EeveeSpotifyReincarnated) :P\n---\n### original changelog:",
-          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/7.5.0-2026-11-28-07-06-39/EeveeSpotify-9.2.2-ESR-7.5.0.ipa",
-          "size": 133395127
-        },
-        {
-          "version": "1.0.0-beta.17-LG-2026-11-24-03-23-02",
-          "date": "2026-11-24T03:29:26Z",
-          "localizedDescription": "**Vitrine 1.0.0-beta.17** on **Spotify 9.1.90**\n\n- `EeveeSpotify-9.1.90-ESR-1.0.0-beta.17-LG.ipa`: for SideStore\n- `EeveeSpotify-9.1.90-ESR-1.0.0-beta.17-LG-patched.ipa`: patched for signing with a certificate, so things like widgets and notifications work\n\nThe AltStore source reads these by name: `-LG.ipa` feeds Spotify Liquid Glass and\n`-LG-patched.ipa` feeds Spotify Liquid Glass patched.\n\nBuilt from e24b6192aa60b5907093fe4f63e2cb1bec1b6edf.\n\nhi vitrine beta 17",
-          "downloadURL": "https://github.com/estrogencat/EeveeIPA/releases/download/1.0.0-beta.17-LG-2026-11-24-03-23-02/EeveeSpotify-9.1.90-ESR-1.0.0-beta.17-LG-patched.ipa",
-          "size": 137419047
         }
       ]
     },
@@ -156,6 +156,15 @@
   ],
   "news": [
     {
+      "appID": "com.spotify.client",
+      "title": "EeveeSpotifyReincarnated 1.0.0-beta.20-LG-2026-12-07-19-35-04 - 07 Dec 2026",
+      "identifier": "EeveeSpotifyReincarnated-release-1.0.0-beta.20-LG-2026-12-07-19-35-04",
+      "caption": "EeveeSpotifyReincarnated 1.0.0-beta.20-LG-2026-12-07-19-35-04 is available.",
+      "date": "2026-12-07T19:43:16Z",
+      "notify": true,
+      "url": "https://github.com/estrogencat/EeveeIPA/releases/tag/1.0.0-beta.20-LG-2026-12-07-19-35-04"
+    },
+    {
       "appID": "app.swiftgram.ios",
       "title": "Reza 13.5 - 05 Dec 2026",
       "identifier": "Reza-release-v13.5-b34670",
@@ -217,15 +226,6 @@
       "date": "2026-11-28T07:11:41Z",
       "notify": true,
       "url": "https://github.com/estrogencat/EeveeIPA/releases/tag/7.5.0-2026-11-28-07-06-39"
-    },
-    {
-      "appID": "com.spotify.client",
-      "title": "EeveeSpotifyReincarnated 1.0.0-beta.17-LG-2026-11-24-03-23-02 - 24 Nov 2026",
-      "identifier": "EeveeSpotifyReincarnated-release-1.0.0-beta.17-LG-2026-11-24-03-23-02",
-      "caption": "EeveeSpotifyReincarnated 1.0.0-beta.17-LG-2026-11-24-03-23-02 is available.",
-      "date": "2026-11-24T03:29:26Z",
-      "notify": true,
-      "url": "https://github.com/estrogencat/EeveeIPA/releases/tag/1.0.0-beta.17-LG-2026-11-24-03-23-02"
     },
     {
       "appID": "app.swiftgram.ios",
